@@ -1,5 +1,3 @@
-! test git branch
-
 !=======================================================================
 !=======================================================================
 !=======================================================================
@@ -257,7 +255,10 @@ subroutine output_frame()
        dist_cam   = dist_camera(proj_ind)+min(max(t-tstart_theta_camera(proj_ind),0d0),tend_theta_camera(proj_ind))*ddist_camera(proj_ind)/(tendmov-tstartmov)
     endif
 
-    if((focal_camera(proj_ind).le.0D0).or.(focal_camera(proj_ind).gt.dist_camera(proj_ind))) focal_camera(proj_ind) = dist_cam
+!!! --- START MODIFICATION --- !!!
+!    if((focal_camera(proj_ind).le.0D0).or.(focal_camera(proj_ind).gt.dist_camera(proj_ind))) focal_camera(proj_ind) = dist_cam
+    if(focal_camera(proj_ind).le.0D0) focal_camera(proj_ind) = dist_cam ! I removed the condition focal_camera > dist_camera to see if it still works
+!!! --- END MODIFICATION --- !!!
     fov_camera = atan((delx/2d0)/focal_camera(proj_ind))
 #if NDIM>2
     if(myid==1) then
