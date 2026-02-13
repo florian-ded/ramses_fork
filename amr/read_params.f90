@@ -529,7 +529,10 @@ subroutine read_movie_params(namelist_unit,nml_ok)
    & ,imovout,imov,tstartmov,astartmov,tendmov,aendmov,proj_axis,movie_vars_txt &
    & ,theta_camera,phi_camera,dtheta_camera,dphi_camera,focal_camera,dist_camera,ddist_camera &
    & ,perspective_camera,smooth_frame,shader_frame,tstart_theta_camera,tstart_phi_camera &
-   & ,tend_theta_camera,tend_phi_camera,method_frame,varmin_frame,varmax_frame
+   & ,tend_theta_camera,tend_phi_camera,method_frame,varmin_frame,varmax_frame &
+   ! START MODIFICATION
+   & ,tstart_dist_camera, tend_dist_camera
+   ! END MODIFICATION
 
    ! Go to the beginning of the file
    rewind(namelist_unit)

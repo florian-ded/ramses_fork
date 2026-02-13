@@ -254,8 +254,14 @@ module amr_parameters
   real(kind=8),dimension(1:NMOV)::phi_camera=0d0
   real(kind=8),dimension(1:NMOV)::tstart_theta_camera=0d0
   real(kind=8),dimension(1:NMOV)::tstart_phi_camera=0d0
+  ! START MODIFICATION
+  real(kind=8),dimension(1:NMOV)::tstart_dist_camera=0d0
+  ! END MODIFICATION
   real(kind=8),dimension(1:NMOV)::tend_theta_camera=0d0
   real(kind=8),dimension(1:NMOV)::tend_phi_camera=0d0
+  ! START MODIFICATION
+  real(kind=8),dimension(1:NMOV)::tend_dist_camera=0d0
+  ! END MODIFICATION
   real(kind=8),dimension(1:NMOV)::focal_camera=0d0
   real(kind=8),dimension(1:NMOV)::dist_camera=0d0
   real(kind=8),dimension(1:NMOV)::ddist_camera=0d0
