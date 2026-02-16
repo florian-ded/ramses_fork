@@ -244,7 +244,7 @@ subroutine output_frame()
             +min(max(aexp-tstart_theta_camera(proj_ind),0d0),tend_theta_camera(proj_ind))*dtheta_camera(proj_ind)*pi/180./(aendmov-astartmov)
        phi_cam    = phi_camera(proj_ind)*pi/180d0                                                                                   &
             +min(max(aexp-tstart_theta_camera(proj_ind),0d0),tend_phi_camera(proj_ind))*dphi_camera(proj_ind)*pi/180./(aendmov-astartmov)
-       dist_cam   = dist_camera(proj_ind)+min(max(aexp-tstart_dist_camera(proj_ind),0d0),tend_dist_camera(proj_ind))*ddist_camera(proj_ind)/(aendmov-astartmov)
+       dist_cam   = dist_camera(proj_ind)+min(max(aexp-tstart_theta_camera(proj_ind),0d0),tend_theta_camera(proj_ind))*ddist_camera(proj_ind)/(aendmov-astartmov)
     else
        if(tend_theta_camera(proj_ind).le.0d0) tend_theta_camera(proj_ind) = tendmov
        if(tend_phi_camera(proj_ind).le.0d0) tend_phi_camera(proj_ind) = tendmov
@@ -253,7 +253,7 @@ subroutine output_frame()
        phi_cam    = phi_camera(proj_ind)*pi/180.                                                                                   &
             +min(max(t-tstart_phi_camera(proj_ind),0d0),tend_phi_camera(proj_ind))*dphi_camera(proj_ind)*pi/180./(tendmov-tstartmov)
     ! START MODIFICATION - ONLY FOR NON COSMO RUNS
-       dist_cam   = dist_camera(proj_ind)+min(max(t-tstart_dist_camera(proj_ind),0d0),tend_dist_camera(proj_ind))*ddist_camera(proj_ind)/(tend_dist_camera-tstart_dist_camera)
+       dist_cam   = dist_camera(proj_ind)+min(max(t-tstart_dist_camera(proj_ind),0d0),tend_dist_camera(proj_ind)-tstart_dist_camera(proj_ind))*ddist_camera(proj_ind)/(tend_dist_camera(proj_ind)-tstart_dist_camera(proj_ind))
     ! END MODIFICATION
     endif
 
